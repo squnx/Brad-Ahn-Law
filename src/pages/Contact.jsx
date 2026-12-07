@@ -7,7 +7,7 @@ const Contact = () => {
   const sendEmail = (e) => {
     e.preventDefault();
 
-    emailjs.sendForm('service_su13b8q', 'template_l65wipi', form.current, 'KYPx8ABwvhPyM-w_6')
+    emailjs.sendForm('service_xcaxzif', 'template_l65wipi', form.current, 'KYPx8ABwvhPyM-w_6')
       .then((result) => {
         console.log(result.text);
         alert('Your message has been sent. Thank you!');

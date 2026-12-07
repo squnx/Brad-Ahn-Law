@@ -1,0 +1,22 @@
+// Append to _case-evaluation.scss
+.case-evaluation-modal {
+  .ce-invalid-section {
+    outline: 1px solid #dc3545;
+    outline-offset: 4px;
+    border-radius: 5px;
+    background-color: #fff5f5;
+    scroll-margin-block: 12px;
+  }
+
+  .ce-invalid-section .form-control {
+    border-color: #dc3545;
+  }
+
+  .ce-validation-message {
+    display: block;
+    margin-top: 4px;
+    color: #b42318;
+    font-size: 13px;
+    font-weight: 400;
+  }
+}

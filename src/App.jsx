@@ -13,6 +13,7 @@ import Case from './pages/Case';
 import Contact from './pages/Contact';
 // import PromosGalleryModal from './pages/PromosGalleryModal';
 import ScrollToTop from './components/ScrollToTop';
+import CaseEvaluationWidget from './components/CaseEvaluation/CaseEvaluationWidget';
 
 const TRACKING_ID = "G-90EJW8M2EX"; // Replace with your actual Measurement ID
 ReactGA.initialize(TRACKING_ID);
@@ -46,6 +47,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <CaseEvaluationWidget />
       </div>
     </Router>
   );
