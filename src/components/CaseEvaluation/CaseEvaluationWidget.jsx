@@ -33,10 +33,10 @@ const CaseEvaluationWidget = () => {
           </span>
         </span>
 
-        <i
+        {/* <i
           className="bi bi-chevron-right ce-floating-arrow"
           aria-hidden="true"
-        />
+        /> */}
       </button>
 
       <CaseEvaluationModal
