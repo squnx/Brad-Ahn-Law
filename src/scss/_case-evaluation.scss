@@ -1,72 +1,446 @@
-.case-evaluation-trigger { background: #52796f; color: #fff; border: 1px solid #84a98c; border-radius: 5px; padding: .65rem 1rem; font-weight: 600; font-size: .9rem; flex-shrink: 0; margin-left: .75rem; }
-.case-evaluation-modal { --ce-blue: #1b2f45; color: var(--default-color); }
-.case-evaluation-modal .modal-header { background: var(--ce-blue); color: white; }
-.case-evaluation-modal .modal-title { color: white; font-size: 1.25rem; }
-.case-evaluation-modal .btn-close { filter: invert(1) grayscale(1) brightness(2); }
-.case-evaluation-modal .modal-body { padding: clamp(1rem, 4vw, 2rem); }
-.ce-languages, .ce-actions, .ce-options { display: flex; gap: .6rem; flex-wrap: wrap; }
-.ce-languages { justify-content: flex-end; }
-.case-evaluation-modal button:not(.btn-close) { border: 1px solid #aab6c1; border-radius: 5px; padding: .55rem .9rem; background: white; color: var(--ce-blue); }
-.case-evaluation-modal button.ce-primary, .ce-languages button[aria-pressed='true'] { background: var(--ce-blue); color: white; }
-.ce-progress { display: flex; list-style: none; padding: 0; margin: 1.5rem 0; gap: .5rem; }
-.ce-progress li { flex: 1; display: grid; justify-items: center; text-align: center; gap: .4rem; font-size: .85rem; color: #52606d; }
-.ce-progress span { display: grid; place-items: center; border-radius: 50%; width: 2rem; height: 2rem; background: #e9edf0; }
-.ce-progress .active span { background: var(--ce-blue); color: white; }
-.ce-fields { display: grid; gap: 1rem; min-width: 0; }
-.ce-field { display: grid; gap: .4rem; font-weight: 500; min-width: 0; }
-.ce-field legend { font-size: 1rem; float: none; margin: 0; }
-.ce-option { display: flex; align-items: flex-start; gap: .5rem; padding: .65rem; border: 1px solid #d3dbe2; border-radius: 5px; font-weight: 400; }
-.ce-option input { margin-top: .3rem; accent-color: #1b2f45; flex-shrink: 0; }
-.ce-option:has(input:checked) { background: #edf3f8; border-color: #52796f; }
-.ce-name { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
-.ce-actions { justify-content: flex-end; margin-top: 1.5rem; }
-.ce-note { color: #52606d; font-size: .8rem; margin: 1rem 0 0; }
-.ce-error { color: #a12626; margin-top: 1rem; }
-.ce-success { text-align: center; padding: 2rem 0; }
-.ce-success > div { font-size: 3rem; color: #52796f; }
-.case-evaluation-modal button:disabled { opacity: .6; }
-@media(max-width: 575px) { .ce-name { grid-template-columns: 1fr; } .case-evaluation-trigger { font-size: .72rem; padding: .4rem; margin-left: .25rem; } .header .logo img { max-width: 38vw; object-fit: contain; } }
+.case-evaluation-trigger {
+  background: #52796f;
+  color: #fff;
+  border: 1px solid #84a98c;
+  border-radius: 5px;
+  padding: .65rem 1rem;
+  font-weight: 600;
+  font-size: .9rem;
+  flex-shrink: 0;
+  margin-left: .75rem;
+}
+
+.case-evaluation-modal {
+  --ce-blue: #1b2f45;
+  color: var(--default-color);
+}
+
+.case-evaluation-modal .modal-header {
+  background: var(--ce-blue);
+  color: white;
+}
+
+.case-evaluation-modal .modal-title {
+  color: white;
+  font-size: 1.25rem;
+}
+
+.case-evaluation-modal .btn-close {
+  filter: invert(1) grayscale(1) brightness(2);
+}
+
+.case-evaluation-modal .modal-body {
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.ce-languages,
+.ce-actions,
+.ce-options {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.ce-languages {
+  justify-content: flex-end;
+}
+
+.case-evaluation-modal button:not(.btn-close) {
+  border: 1px solid #aab6c1;
+  border-radius: 5px;
+  padding: .55rem .9rem;
+  background: white;
+  color: var(--ce-blue);
+}
+
+.case-evaluation-modal button.ce-primary,
+.ce-languages button[aria-pressed='true'] {
+  background: var(--ce-blue);
+  color: white;
+}
+
+.ce-progress {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  gap: .5rem;
+}
+
+.ce-progress li {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: .4rem;
+  font-size: .85rem;
+  color: #52606d;
+}
+
+.ce-progress span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  background: #e9edf0;
+}
+
+.ce-progress .active span {
+  background: var(--ce-blue);
+  color: white;
+}
+
+.ce-fields {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.ce-field {
+  display: grid;
+  gap: .4rem;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.ce-field legend {
+  font-size: 1rem;
+  float: none;
+  margin: 0;
+}
+
+.ce-option {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  padding: .65rem;
+  border: 1px solid #d3dbe2;
+  border-radius: 5px;
+  font-weight: 400;
+}
+
+.ce-option input {
+  margin-top: .3rem;
+  accent-color: #1b2f45;
+  flex-shrink: 0;
+}
+
+.ce-option:has(input:checked) {
+  background: #edf3f8;
+  border-color: #52796f;
+}
+
+.ce-name {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.ce-actions {
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.ce-note {
+  color: #52606d;
+  font-size: .8rem;
+  margin: 1rem 0 0;
+}
+
+.ce-error {
+  color: #a12626;
+  margin-top: 1rem;
+}
+
+.ce-success {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.ce-success>div {
+  font-size: 3rem;
+  color: #52796f;
+}
+
+.case-evaluation-modal button:disabled {
+  opacity: .6;
+}
+
+@media(max-width: 575px) {
+  .ce-name {
+    grid-template-columns: 1fr;
+  }
+
+  .case-evaluation-trigger {
+    font-size: .72rem;
+    padding: .4rem;
+    margin-left: .25rem;
+  }
+
+  .header .logo img {
+    max-width: 38vw;
+    object-fit: contain;
+  }
+}
 
 /* Version 2: shared three-step layout */
-.case-evaluation-modal { --ce-blue: #12344b; }
-.case-evaluation-modal .modal-dialog { max-width: min(720px, calc(100% - 24px)); margin-left: auto; margin-right: auto; }
-.case-evaluation-modal .modal-content { border: 0; border-radius: 12px; overflow: hidden; }
-.case-evaluation-modal .modal-header { padding: 18px 24px; }
-.case-evaluation-modal .modal-title { display: flex; align-items: center; gap: 20px; flex: 1; font-weight: 600; }
-.case-evaluation-modal .modal-title img { width: 155px; max-width: 40%; object-fit: contain; }
-.case-evaluation-modal .modal-title span { border-left: 1px solid #ffffff55; padding-left: 20px; }
-.case-evaluation-modal .modal-body { padding: 24px 32px 0; color: #243746; background: white; }
-.ce-count { text-align: center; font-size: .85rem; color: #52606d; margin: 0; }
-.ce-progress { margin: 12px 0 24px; position: relative; gap: 0; }
-.ce-progress li { position: relative; }
-.ce-progress li:not(:last-child)::after { content: ''; position: absolute; top: 18px; left: calc(50% + 23px); width: calc(100% - 46px); height: 2px; background: #d1d5db; }
-.ce-progress li.active:not([aria-current]):after { background: var(--ce-blue); }
-.ce-progress span { width: 36px; height: 36px; font-weight: 600; }
-.ce-intro { border-top: 1px solid #e1e6eb; padding-top: 20px; margin-bottom: 20px; }
-.ce-intro h2 { font-size: 26px; color: var(--ce-blue); margin: 0 0 6px; }
-.ce-intro p { color: #52606d; margin: 0; font-size: 15px; }
-.case-evaluation-modal form { display: flex; flex-direction: column; }
-.ce-fields { border: 0; padding: 0; margin: 0; min-height: 340px; align-content: start; }
-.ce-language-field p { font-weight: 600; margin: 0 0 8px; }
-.ce-languages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-.ce-languages button { min-height: 48px; }
-.case-evaluation-modal .ce-languages button[aria-pressed='true'] { background: #e7eef6; color: var(--ce-blue); border-color: var(--ce-blue); font-weight: 600; }
-.ce-choice-type .ce-options { display: grid; }
-.ce-choice-type .ce-option { min-height: 54px; align-items: center; }
-.ce-choice-type .ce-option i { font-size: 20px; color: var(--ce-blue); }
-.ce-choice-type .ce-option input { margin: 0 0 0 auto; order: 2; }
-.ce-option:has(input:checked) { background: #e7eef6; border-color: var(--ce-blue); }
-.ce-field .form-control { min-height: 46px; font-size: 16px; }
-.ce-choice-injury, .ce-choice-treatment, .ce-choice-attorney, .ce-choice-police { display: block; border-bottom: 1px solid #e1e6eb; padding-bottom: 8px; }
-.ce-choice-injury .ce-option, .ce-choice-treatment .ce-option, .ce-choice-attorney .ce-option, .ce-choice-police .ce-option { border: 0; padding: 4px 12px; }
-.ce-choice-method .ce-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-.ce-actions { display: flex; flex-wrap: nowrap; margin-top: 24px; }
-.ce-actions button { flex: 1; min-height: 50px; font-weight: 600; }
-.ce-actions .ce-primary { flex: 1.6; }
-.ce-footer { background: #f5f7fa; margin: 24px -32px 0; padding: 16px 24px; text-align: center; color: #52606d; font-size: 12px; }
-.ce-footer p { margin: 0 0 5px; }
-.ce-footer p:last-child { margin: 0; }
-@media(max-width:575px) { .case-evaluation-modal .modal-body { padding: 18px 20px 0; } .case-evaluation-modal .modal-title { flex-wrap: wrap; gap: 8px; font-size: 17px; } .case-evaluation-modal .modal-title img { max-width: 100%; width: 130px; } .case-evaluation-modal .modal-title span { border: 0; padding: 0; } .ce-fields { min-height: 0; } .ce-footer { margin-left: -20px; margin-right: -20px; } .ce-intro h2 { font-size: 22px; } .ce-choice-method .ce-options { grid-template-columns: 1fr; } }
+.case-evaluation-modal {
+  --ce-blue: #12344b;
+}
+
+.case-evaluation-modal .modal-dialog {
+  max-width: min(720px, calc(100% - 24px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.case-evaluation-modal .modal-content {
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.case-evaluation-modal .modal-header {
+  padding: 18px 24px;
+}
+
+.case-evaluation-modal .modal-title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  font-weight: 600;
+}
+
+.case-evaluation-modal .modal-title img {
+  width: 155px;
+  max-width: 40%;
+  object-fit: contain;
+}
+
+.case-evaluation-modal .modal-title span {
+  border-left: 1px solid #ffffff55;
+  padding-left: 20px;
+}
+
+.case-evaluation-modal .modal-body {
+  padding: 24px 32px 0;
+  color: #243746;
+  background: white;
+}
+
+.ce-count {
+  text-align: center;
+  font-size: .85rem;
+  color: #52606d;
+  margin: 0;
+}
+
+.ce-progress {
+  margin: 12px 0 24px;
+  position: relative;
+  gap: 0;
+}
+
+.ce-progress li {
+  position: relative;
+}
+
+.ce-progress li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: calc(50% + 23px);
+  width: calc(100% - 46px);
+  height: 2px;
+  background: #d1d5db;
+}
+
+.ce-progress li.active:not([aria-current]):after {
+  background: var(--ce-blue);
+}
+
+.ce-progress span {
+  width: 36px;
+  height: 36px;
+  font-weight: 600;
+}
+
+.ce-intro {
+  border-top: 1px solid #e1e6eb;
+  padding-top: 20px;
+  margin-bottom: 20px;
+}
+
+.ce-intro h2 {
+  font-size: 26px;
+  color: var(--ce-blue);
+  margin: 0 0 6px;
+}
+
+.ce-intro p {
+  color: #52606d;
+  margin: 0;
+  font-size: 15px;
+}
+
+.case-evaluation-modal form {
+  display: flex;
+  flex-direction: column;
+}
+
+.ce-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-height: 340px;
+  align-content: start;
+}
+
+.ce-language-field p {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.ce-languages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ce-languages button {
+  min-height: 48px;
+}
+
+.case-evaluation-modal .ce-languages button[aria-pressed='true'] {
+  background: #e7eef6;
+  color: var(--ce-blue);
+  border-color: var(--ce-blue);
+  font-weight: 600;
+}
+
+.ce-choice-type .ce-options {
+  display: grid;
+}
+
+.ce-choice-type .ce-option {
+  min-height: 54px;
+  align-items: center;
+}
+
+.ce-choice-type .ce-option i {
+  font-size: 20px;
+  color: var(--ce-blue);
+}
+
+.ce-choice-type .ce-option input {
+  margin: 0 0 0 auto;
+  order: 2;
+}
+
+.ce-option:has(input:checked) {
+  background: #e7eef6;
+  border-color: var(--ce-blue);
+}
+
+.ce-field .form-control {
+  min-height: 46px;
+  font-size: 16px;
+}
+
+.ce-choice-injury,
+.ce-choice-treatment,
+.ce-choice-attorney,
+.ce-choice-police {
+  display: block;
+  border-bottom: 1px solid #e1e6eb;
+  padding-bottom: 8px;
+}
+
+.ce-choice-injury .ce-option,
+.ce-choice-treatment .ce-option,
+.ce-choice-attorney .ce-option,
+.ce-choice-police .ce-option {
+  border: 0;
+  padding: 4px 12px;
+}
+
+.ce-choice-method .ce-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ce-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  margin-top: 24px;
+}
+
+.ce-actions button {
+  flex: 1;
+  min-height: 50px;
+  font-weight: 600;
+}
+
+.ce-actions .ce-primary {
+  flex: 1.6;
+}
+
+.ce-footer {
+  background: #f5f7fa;
+  margin: 24px -32px 0;
+  padding: 16px 24px;
+  text-align: center;
+  color: #52606d;
+  font-size: 12px;
+}
+
+.ce-footer p {
+  margin: 0 0 5px;
+}
+
+.ce-footer p:last-child {
+  margin: 0;
+}
+
+@media(max-width:575px) {
+  .case-evaluation-modal .modal-body {
+    padding: 18px 20px 0;
+  }
+
+  .case-evaluation-modal .modal-title {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 17px;
+  }
+
+  .case-evaluation-modal .modal-title img {
+    max-width: 100%;
+    width: 130px;
+  }
+
+  .case-evaluation-modal .modal-title span {
+    border: 0;
+    padding: 0;
+  }
+
+  .ce-fields {
+    min-height: 0;
+  }
+
+  .ce-footer {
+    margin-left: -20px;
+    margin-right: -20px;
+  }
+
+  .ce-intro h2 {
+    font-size: 22px;
+  }
+
+  .ce-choice-method .ce-options {
+    grid-template-columns: 1fr;
+  }
+}
 
 // ==================================================
 // Global Floating Case Evaluation Button
@@ -97,12 +471,44 @@
 
   transition: all 0.4s;
 
+  // Combined heartbeat and shine animation
+  overflow: hidden;
+  transform-origin: center;
+  animation: ce-heartbeat 6s ease-in-out 3;
+  animation: ce-heartbeat 6s ease-in-out infinite;
+
+  // Sweeping light overlay
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(110deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.4) 50%,
+        transparent 75%);
+
+    pointer-events: none;
+    transform: translateX(-120%);
+    animation: ce-shine 6s ease-in-out 3;
+    animation: ce-shine 6s ease-in-out infinite;
+  }
+
+  // Pause animation during user interaction
+  &:hover,
+  &:focus-within,
+  &:active {
+    animation-play-state: paused;
+
+    &::after {
+      animation-play-state: paused;
+    }
+  }
+
   &:hover {
-    background-color: color-mix(
-      in srgb,
-      var(--accent-color),
-      transparent 50%
-    );
+    background-color: color-mix(in srgb,
+        var(--accent-color),
+        transparent 50%);
     color: var(--contrast-color);
   }
 
@@ -177,10 +583,16 @@ body.modal-open .ce-floating-button {
   }
 }
 
-// Reduced motion
+// Respect user accessibility preferences
 @media (prefers-reduced-motion: reduce) {
   .ce-floating-button {
+    animation: none;
     transition: none;
+
+    &::after {
+      animation: none;
+      display: none;
+    }
   }
 }
 
@@ -207,5 +619,41 @@ body.modal-open .ce-floating-button {
     color: #b42318;
     font-size: 13px;
     font-weight: 400;
+  }
+}
+
+
+// ==================================================
+// Floating Button Animation Effects
+// Heartbeat followed by a sweeping shine effect
+// ==================================================
+
+// Two gentle heartbeat pulses
+@keyframes ce-heartbeat {
+
+  0%,
+  10%,
+  20%,
+  100% {
+    transform: scale(1);
+  }
+
+  5%,
+  15% {
+    transform: scale(1.055);
+  }
+}
+
+// Sweep a soft light across the button
+@keyframes ce-shine {
+
+  0%,
+  22% {
+    transform: translateX(-120%);
+  }
+
+  42%,
+  100% {
+    transform: translateX(120%);
   }
 }
