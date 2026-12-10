@@ -494,16 +494,25 @@
     animation: ce-shine 6s ease-in-out infinite;
   }
 
-  // Pause animation during user interaction
-  &:hover,
-  &:focus-within,
-  &:active {
+// Pause animation only while hovering with a mouse
+@media (hover: hover) {
+  &:hover {
     animation-play-state: paused;
 
     &::after {
       animation-play-state: paused;
     }
   }
+}
+
+// Pause animation while pressing the button
+&:active {
+  animation-play-state: paused;
+
+  &::after {
+    animation-play-state: paused;
+  }
+}
 
   &:hover {
     background-color: color-mix(in srgb,
