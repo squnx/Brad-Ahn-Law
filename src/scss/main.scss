@@ -69,7 +69,8 @@ h6 {
       opacity: 0; // Hide original image on hover
     }
 
-    &::after { // Pseudo-element for hover image
+    &::after {
+      // Pseudo-element for hover image
       content: '';
       position: absolute;
       top: 0;
@@ -485,7 +486,7 @@ h6 {
       }
 
       .bi-linkedin {
-        color: #0a66c2 ;
+        color: #0a66c2;
       }
 
       .bi-yelp {
@@ -899,6 +900,230 @@ section,
   }
 }
 
+
+// ==================================================
+// Homepage - Watch Videos Button
+// ==================================================
+
+.hero {
+  button.btn-watch-video {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+  }
+}
+
+// ==================================================
+// YouTube Video Modal
+// ==================================================
+.video-modal {
+  max-width: 440px;
+
+  // Modal Container
+  .modal-content {
+    background-color: #17212b;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  // Modal Header
+  .modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .btn-close {
+      filter: invert(1) grayscale(100%) brightness(200%);
+      opacity: 0.8;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  // Modal Body
+  .modal-body {
+    padding: 20px;
+  }
+
+  // ==================================================
+  // Responsive Vertical YouTube Video Player
+  // ==================================================
+
+  .video-player-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    max-width: min(300px, 45vh);
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    background-color: #000000;
+    border-radius: 8px;
+    overflow: hidden;
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  }
+
+  // ==================================================
+  // Previous and Next Video Navigation
+  // Align navigation width with the video player
+  // ==================================================
+
+  .video-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: min(300px, 45vh);
+    margin: 20px auto 0;
+  }
+
+  .video-nav-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 9px 12px;
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover:not(:disabled) {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: #ffffff;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    i {
+      font-size: 12px;
+    }
+  }
+
+  // Video Counter
+  .video-counter {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  // ==================================================
+  // Video Navigation Indicators
+  // ==================================================
+
+  .video-indicators {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .video-dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: all 0.25s ease;
+    }
+
+    &.active::before {
+      background-color: #ffffff;
+      transform: translate(-50%, -50%) scale(1.3);
+    }
+
+    &:hover::before {
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+  }
+
+  // Keyboard Navigation Accessibility
+  button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+}
+
+// ==================================================
+// Video Modal - Mobile Responsive Design
+// ==================================================
+
+@media (max-width: 575.98px) {
+  .video-modal {
+    max-width: calc(100% - 24px);
+    margin-left: auto;
+    margin-right: auto;
+
+    .modal-header {
+      padding: 14px 16px;
+
+      .modal-title {
+        font-size: 18px;
+      }
+    }
+
+    .modal-body {
+      padding: 15px;
+    }
+
+    .video-player-wrapper {
+      max-width: min(280px, 40vh);
+    }
+
+    .video-nav-button {
+      min-width: 0;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .video-navigation {
+      max-width: min(280px, 40vh);
+      margin: 15px auto 0;
+      gap: 6px;
+    }
+  }
+}
+
 /*--------------------------------------------------------------
 # Mission Section
 --------------------------------------------------------------*/
@@ -1032,8 +1257,8 @@ section,
 
     .swiper-pagination-bullet {
       background-color: color-mix(in srgb, var(--default-color), transparent 50%);
-      width: var(--swiper-pagination-bullet-width,var(--swiper-pagination-bullet-size,12px));
-      height: var(--swiper-pagination-bullet-height,var(--swiper-pagination-bullet-size,12px));
+      width: var(--swiper-pagination-bullet-width, var(--swiper-pagination-bullet-size, 12px));
+      height: var(--swiper-pagination-bullet-height, var(--swiper-pagination-bullet-size, 12px));
     }
 
     .swiper-pagination-bullet-active {
@@ -1091,7 +1316,7 @@ section,
       font-weight: 700;
       font-size: 24px;
     }
-    
+
     ul {
       list-style: none;
       padding: 0;
@@ -1511,15 +1736,15 @@ section,
       border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
       border-radius: 5px;
       overflow: hidden;
-  
+
       &:last-child {
         margin-bottom: 0;
       }
-  
+
       .accordion-header {
         background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
       }
-  
+
       h3 {
         font-weight: 600;
         font-size: 16px;
@@ -1529,36 +1754,36 @@ section,
         cursor: pointer;
         display: flex;
         align-items: center;
-  
+
         .num {
           color: var(--accent-color);
           padding-right: 5px;
         }
-  
+
         &:hover {
           color: var(--accent-color);
         }
       }
-  
+
       .accordion-button {
         color: var(--default-color) !important;
         font-weight: 600;
         background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
-  
+
         &:hover {
           color: var(--accent-color) !important;
         }
-  
+
         &:focus {
           box-shadow: none;
         }
       }
-  
+
       .accordion-button:not(.collapsed) {
         background-color: inherit;
         box-shadow: none;
       }
-  
+
       .faq-content {
         // display: grid;
         // grid-template-rows: 0fr;
@@ -1566,14 +1791,14 @@ section,
         // visibility: hidden;
         // opacity: 0;
         padding-top: 0;
-  
+
         p {
           color: var(--default-color);
           margin-bottom: 0;
           overflow: hidden;
         }
       }
-  
+
       .faq-toggle {
         position: absolute;
         top: 20px;
@@ -1582,27 +1807,27 @@ section,
         line-height: 0;
         transition: 0.3s;
         cursor: pointer;
-  
+
         &:hover {
           color: var(--accent-color);
         }
       }
     }
-  
+
     .faq-active {
       border-color: var(--accent-color);
-  
+
       h3 {
         color: var(--accent-color);
       }
-  
+
       .faq-content {
         grid-template-rows: 1fr;
         visibility: visible;
         opacity: 1;
         padding-top: 10px;
       }
-  
+
       .faq-toggle {
         transform: rotate(90deg);
         color: var(--accent-color);

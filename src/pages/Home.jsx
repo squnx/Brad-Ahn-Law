@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Carousel, Button } from 'react-bootstrap';
 // import React, { useState, useEffect } from 'react';
 // import { Carousel, Button, Modal } from 'react-bootstrap';
+import VideoModal from './VideoModal';
 
 const Home = () => {
   // const [showPopup, setShowPopup] = useState(true); // Initially show the popup
@@ -14,6 +15,23 @@ const Home = () => {
   // const handleClosePopup = () => {
   //   setShowPopup(false);
   // };
+
+
+  // ==================================================
+  // Video Modal Visibility State
+  // ==================================================
+  const [showVideoModal, setShowVideoModal] = useState(false);
+
+  // ==================================================
+  // Open and Close Video Modal
+  // ==================================================
+  const handleOpenVideoModal = () => {
+    setShowVideoModal(true);
+  };
+
+  const handleCloseVideoModal = () => {
+    setShowVideoModal(false);
+  };
 
   return (
     <>
@@ -28,7 +46,16 @@ const Home = () => {
               </blockquote>
               <div className="d-flex" data-aos="fade-up" data-aos-delay="200">
                 <a href="/contact" className="btn-get-started">Get Legal Help Now</a>
-                <a href="https://youtube.com/shorts/wo4_UzPugKg" className="glightbox btn-watch-video d-flex align-items-center" target="_blank"><i className="bi bi-play-circle"></i><span>Watch Video</span></a>
+                {/* <a href="https://youtube.com/shorts/wo4_UzPugKg" className="glightbox btn-watch-video d-flex align-items-center" target="_blank"><i className="bi bi-play-circle"></i><span>Watch Video</span></a> */}
+                {/* Open YouTube Video Modal */}
+                <button
+                  type="button"
+                  className="btn-watch-video d-flex align-items-center"
+                  onClick={handleOpenVideoModal}
+                >
+                  <i className="bi bi-play-circle"></i>
+                  <span>Watch Videos</span>
+                </button>
               </div>
             </div>
           </div>
@@ -69,6 +96,12 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* YouTube Video Modal */}
+      <VideoModal
+        show={showVideoModal}
+        onHide={handleCloseVideoModal}
+      />
 
       {/* Popup Modal */}
       {/* <Modal show={showPopup} onHide={handleClosePopup}>
